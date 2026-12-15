@@ -26,7 +26,7 @@ jobs:
     - name: Get GKE credentials
       env:
         CLOUDSDK_CONTAINER_USE_APPLICATION_DEFAULT_CREDENTIALS: true
-      run: gcloud container clusters get-credentials ${PROJECT_ID} --zone ${GKE_ZONE}
+      run: gcloud container clusters get-credentials ${GKE_CLUSTER} --zone ${GKE_ZONE}
 
     - name: Configure Docker
       run: gcloud auth configure-docker gcr.io
@@ -40,11 +40,11 @@ jobs:
 
     - name: Deploy to GKE
       run: |
-        kubectl apply -f api-gw-deployment.yaml
-        kubectl apply -f api-gw-svc.yaml
-        kubectl apply -f redis-statefulset.yaml
-        kubectl apply -f redis-svc.yaml
-        kubectl apply -f redis-hl-svc.yaml
-        kubectl apply -f api-gw-configmap.yaml
-        kubectl apply -f redis-secret.yaml
+        kubectl apply -f k8s/api-gw-deployment.yaml
+        kubectl apply -f k8s/api-gw-svc.yaml
+        kubectl apply -f k8s/redis-statefulset.yaml
+        kubectl apply -f k8s/redis-svc.yaml
+        kubectl apply -f k8s/redis-hl-svc.yaml
+        kubectl apply -f k8s/api-gw-configmap.yaml
+        kubectl apply -f k8s/redis-secret.yaml
         kubectl rollout restart deployment/api-gw
