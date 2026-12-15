@@ -7,7 +7,7 @@ metadata:
 data:
   config.json: |
     {
-      "port": 80 ,
+      "port": 8080 ,
       "redis_write_host": redis-hl-svc,
       "redis_read_host": redis-svc,
       "redis_port": 6379
