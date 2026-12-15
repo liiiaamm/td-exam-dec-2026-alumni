@@ -1,6 +1,6 @@
-gcp-project   = [placeholder]
-gcp-zone       = [placeholder]
-gcp-region       = [placeholder]
-gcp-cluster-name = [placeholder]
-gcp-node-count =  [placeholder]
-gcp-node-size = [placeholder]
+gcp-project   = "imat-td-2026-202301264"
+gcp-zone       = "europe-west4-a"
+gcp-region       = "europe-west4"
+gcp-cluster-name = "examen-dic"
+gcp-node-count =  2
+gcp-node-size = "e2-small"
